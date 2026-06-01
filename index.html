@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Ultimate Team</title>
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/128/3040/3040112.png" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: #1e1e2e;
+    --accent1: #ff3c5f;
+    --accent2: #00e5ff;
+    --accent3: #ffe600;
+    --text: #f0f0f8;
+    --muted: #5a5a7a;
+    --card-bg: #13131d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .header .eyebrow {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header h1 span {
+    background: linear-gradient(135deg, var(--accent1) 0%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header .subtitle {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+  }
+
+  .header .subtitle strong {
+    color: var(--accent3);
+    font-weight: 700;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 36px 0;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border));
+  }
+  .divider::after { background: linear-gradient(90deg, var(--border), transparent); }
+  .divider span {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+  }
+
+  /* Scenario sections */
+  .scenario {
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .scenario:nth-child(1) { animation-delay: 0.1s; }
+  .scenario:nth-child(2) { animation-delay: 0.25s; }
+  .scenario:nth-child(3) { animation-delay: 0.4s; }
+
+  .scenario-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .scenario-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    opacity: 0.08;
+    flex-shrink: 0;
+    margin-top: -8px;
+  }
+
+  .scenario-info { flex: 1; }
+
+  .scenario-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Orbitron', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+
+  .tag-red { background: rgba(255,60,95,0.15); color: var(--accent1); border: 1px solid rgba(255,60,95,0.3); }
+  .tag-cyan { background: rgba(0,229,255,0.1); color: var(--accent2); border: 1px solid rgba(0,229,255,0.25); }
+  .tag-yellow { background: rgba(255,230,0,0.1); color: var(--accent3); border: 1px solid rgba(255,230,0,0.25); }
+
+  .scenario-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .scenario-instruction {
+    margin-top: 8px;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Role cards grid */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .role-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .role-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0.6;
+  }
+
+  .scenario-1 .role-card::before { background: var(--accent1); }
+  .scenario-2 .role-card::before { background: var(--accent2); }
+  .scenario-3 .role-card::before { background: var(--accent3); }
+
+  .role-card:hover {
+    transform: translateY(-3px);
+  }
+  .scenario-1 .role-card:hover { border-color: rgba(255,60,95,0.5); }
+  .scenario-2 .role-card:hover { border-color: rgba(0,229,255,0.4); }
+  .scenario-3 .role-card:hover { border-color: rgba(255,230,0,0.4); }
+
+  .role-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+    line-height: 1;
+  }
+
+  .role-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    line-height: 1.1;
+  }
+
+  .role-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  .write-line {
+    margin-top: 14px;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .write-line::after {
+    content: 'WRITE YOUR PICK HERE →';
+    position: absolute;
+    bottom: 4px;
+    right: 0;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--border);
+    font-family: 'Orbitron', monospace;
+  }
+
+  /* Footer */
+  .footer-note {
+    text-align: center;
+    margin-top: 48px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .footer-note p {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .footer-note strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .roles-grid { grid-template-columns: repeat(2, 1fr); }
+    .scenario-number { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">⚡ Ultimate Team Builder</div>
+    <h1>BUILD YOUR<br><span>DREAM TEAM</span></h1>
+    <p class="subtitle">
+      Pick characters from <strong>any game, show, movie, or universe</strong> — no limits, no rules. Mix and match to assemble the perfect squad for each mission.
+    </p>
+  </div>
+
+  <div class="divider"><span></span></div>
+
+  <!-- SCENARIO 1 -->
+  <div class="scenario scenario-1">
+    <div class="scenario-header">
+      <div class="scenario-number">01</div>
+      <div class="scenario-info">
+        <div class="scenario-tag tag-red">🌍 MISSION CRITICAL</div>
+        <div class="scenario-title">You Need to Save the World</div>
+        <div class="scenario-instruction">Assemble 5 characters — one for each role. Think carefully. Lives depend on it.</div>
+      </div>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <span class="role-icon">👑</span>
+        <div class="role-name">Leader</div>
+        <div class="role-desc">Commands the team, makes the hard calls, keeps everyone focused.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🧠</span>
+        <div class="role-name">Strategist</div>
+        <div class="role-desc">Plans three steps ahead. Turns chaos into a winning move.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">⚔️</span>
+        <div class="role-name">Fighter</div>
+        <div class="role-desc">First into battle. Fearless, powerful, unstoppable force.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">💚</span>
+        <div class="role-name">Healer</div>
+        <div class="role-desc">Keeps the team alive. The real MVP nobody thanks enough.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">😂</span>
+        <div class="role-name">Comic Relief</div>
+        <div class="role-desc">Makes everyone laugh when things get dark. Surprisingly useful.</div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO 2 -->
+  <div class="scenario scenario-2">
+    <div class="scenario-header">
+      <div class="scenario-number">02</div>
+      <div class="scenario-info">
+        <div class="scenario-tag tag-cyan">🎮 GAME OVER? NEVER</div>
+        <div class="scenario-title">Beat Every Video Game</div>
+        <div class="scenario-instruction">5 specialists. Every genre, every challenge. Who has what it takes?</div>
+      </div>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <span class="role-icon">💀</span>
+        <div class="role-name">Boss Killer</div>
+        <div class="role-desc">Destroys any final boss on the first try. Pure raw power and precision.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🧩</span>
+        <div class="role-name">Puzzle Solver</div>
+        <div class="role-desc">Reads every clue. Cracks every riddle. Nothing stumps them.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">⚡</span>
+        <div class="role-name">Speedrunner</div>
+        <div class="role-desc">Finishes entire games in minutes. Glitches are just shortcuts.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🗺️</span>
+        <div class="role-name">Explorer</div>
+        <div class="role-desc">Finds every secret area. Leaves no corner of the map unchecked.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🎒</span>
+        <div class="role-name">Loot Hunter</div>
+        <div class="role-desc">Max inventory, legendary gear only. If it drops, they already have it.</div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO 3 -->
+  <div class="scenario scenario-3">
+    <div class="scenario-header">
+      <div class="scenario-number">03</div>
+      <div class="scenario-info">
+        <div class="scenario-tag tag-yellow">🎬 LIGHTS, CAMERA</div>
+        <div class="scenario-title">Make a Movie</div>
+        <div class="scenario-instruction">Cast your blockbuster. Pick 5 characters and make it unforgettable.</div>
+      </div>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <span class="role-icon">🦸</span>
+        <div class="role-name">Hero</div>
+        <div class="role-desc">Carries the story. Faces the impossible and still wins somehow.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🦹</span>
+        <div class="role-name">Villain</div>
+        <div class="role-desc">The best movies have the best villains. Make them iconic.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🤝</span>
+        <div class="role-name">Sidekick</div>
+        <div class="role-desc">Loyal, funny, and occasionally saves the day by accident.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🧓</span>
+        <div class="role-name">Mentor</div>
+        <div class="role-desc">Old, wise, probably dies mid-film. Delivers the key speech.</div>
+        <div class="write-line"></div>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🌀</span>
+        <div class="role-name">Plot Twist</div>
+        <div class="role-desc">Nobody saw it coming. The character that flips everything.</div>
+        <div class="write-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    <p>
+      <strong>No limits. No wrong answers.</strong><br>
+      Mix characters from different universes freely a Bleach character next to Gandalf, a weavile leading an army, daxter as comic relief. The weirder, the better. There are no rules here.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
